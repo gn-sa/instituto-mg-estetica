@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Instituto MG Estética | Estética Avançada e Cursos</title>
+<meta name="description" content="Instituto MG Estética: estética avançada, equipe especializada e cursos presenciais. Eleve sua beleza para outro nível com atendimento com hora marcada.">
+<meta property="og:title" content="Instituto MG Estética | Estética Avançada">
+<meta property="og:description" content="Eleve sua beleza para outro nível. Conheça nossos tratamentos, nossa equipe de profissionais e agende seu horário pelo WhatsApp.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta name="theme-color" content="#B56E80">
+<!-- Fallback sem JS: marca o html como "js" o quanto antes; o estado escondido da animação só vale sob html.js -->
+<script>document.documentElement.className+=" js";</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cor-marca:#B56E80;
+    --cor-marca-escura:#8F4F60;
+    --cor-marca-clara:#E8CDD4;
+    --cor-fundo:#FFFFFF;
+    --cor-fundo-suave:#FAF2F4;
+    --cor-fundo-blush:#F2E4E7;
+    --cor-texto:#1E1B1C;
+    --cor-texto-suave:#5E5356;
+    --cor-borda:#EBD8DD;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+  body{
+    font-family:'Montserrat',Arial,sans-serif;
+    font-size:1rem;
+    line-height:1.65;
+    color:var(--cor-texto);
+    background:var(--cor-fundo);
+    overflow-x:hidden;
+  }
+  a{color:var(--cor-marca-escura)}
+  a:focus-visible,button:focus-visible{outline:3px solid var(--cor-marca);outline-offset:3px;border-radius:4px}
+  .btn-primario:focus-visible,.flutuante:focus-visible{outline-color:var(--cor-texto)}
+  .container{max-width:1140px;margin:0 auto;padding:0 24px}
+  .secao{padding:84px 0}
+  .secao-suave{background:var(--cor-fundo-suave)}
+  h1,h2,.serif{font-family:'Cormorant Garamond',Georgia,serif}
+  h1{font-size:clamp(2.35rem,5vw,3.85rem);line-height:1.08;font-weight:600;letter-spacing:-0.01em}
+  h2{font-size:clamp(1.9rem,3.6vw,2.75rem);line-height:1.15;font-weight:600}
+  h3{font-size:1.125rem;font-weight:600;letter-spacing:0.01em}
+  .eyebrow{
+    display:inline-block;
+    font-size:.75rem;
+    font-weight:600;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+    color:var(--cor-marca-escura);
+    margin-bottom:12px;
+  }
+  .sub{color:var(--cor-texto-suave);max-width:620px;margin-top:14px;font-size:1.02rem}
+  .centro{text-align:center}
+  .centro .sub{margin-left:auto;margin-right:auto}
+
+  /* ============================================================
+     ANIMAÇÃO DE ENTRADA
+     ============================================================ */
+  html.js .anima{
+    opacity:0;
+    transform:translateY(20px);
+    transition:opacity .6s cubic-bezier(0.16,1,0.3,1),transform .6s cubic-bezier(0.16,1,0.3,1);
+    transition-delay:calc(var(--i,0) * 80ms);
+    will-change:opacity,transform;
+  }
+  html.js .anima.visivel{
+    opacity:1;
+    transform:translateY(0);
+  }
+  html.js .hero .anima{
+    opacity:0;
+    transform:translateY(16px);
+    transition:opacity .55s cubic-bezier(0.16,1,0.3,1),transform .55s cubic-bezier(0.16,1,0.3,1);
+    transition-delay:calc(var(--i,0) * 90ms);
+  }
+  html.js body.carregado .hero .anima{
+    opacity:1;
+    transform:translateY(0);
+  }
+  @media (prefers-reduced-motion: reduce){
+    html.js .anima,
+    html.js .hero .anima,
+    html.js body.carregado .hero .anima{
+      opacity:1 !important;
+      transform:none !important;
+      transition:none !important;
+    }
+  }
+
+  /* botoes */
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:10px;
+    min-height:48px;padding:12px 26px;border-radius:999px;
+    font-family:inherit;font-size:.9375rem;font-weight:600;text-decoration:none;
+    cursor:pointer;border:1.5px solid transparent;
+    transition:background-color .2s ease,color .2s ease,border-color .2s ease,transform .2s ease,box-shadow .2s ease;
+  }
+  .btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(30,27,28,.14)}
+  @media (prefers-reduced-motion: reduce){.btn:hover{transform:none;box-shadow:none}}
+  .btn-primario{background:var(--cor-marca-escura);color:#FFFFFF}
+  .btn-primario:hover{background:var(--cor-texto)}
+  .btn-secundario{background:transparent;color:var(--cor-marca-escura);border-color:var(--cor-marca)}
+  .btn-secundario:hover{background:var(--cor-fundo-blush);border-color:var(--cor-marca-escura)}
+  .btn-sm{min-height:40px;padding:8px 18px;font-size:.875rem}
+  .btn svg{flex:none}
+
+  /* topo */
+  .topo{
+    position:sticky;top:0;z-index:20;
+    background:rgba(255,255,255,.94);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--cor-borda);
+  }
+  .topo-linha{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 0}
+  .logo{
+    display:inline-flex;align-items:center;gap:12px;min-height:44px;
+    color:var(--cor-texto);text-decoration:none;
+  }
+  .logo-img{
+    width:44px;height:44px;border-radius:50%;object-fit:cover;
+    border:1px solid var(--cor-borda);flex:none;
+  }
+  .logo-texto{display:flex;flex-direction:column;line-height:1.15}
+  .logo-nome{font-size:.9375rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--cor-texto)}
+  .logo-sub{font-size:.6875rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--cor-marca-escura)}
+  .nav-links{display:flex;align-items:center;gap:24px}
+  .nav-links a{
+    text-decoration:none;color:var(--cor-texto-suave);font-size:.875rem;font-weight:500;
+    transition:color .2s ease;
+  }
+  .nav-links a:hover{color:var(--cor-marca-escura)}
+
+  /* hero */
+  .hero{
+    background:linear-gradient(160deg,var(--cor-fundo-blush) 0%,var(--cor-fundo-suave) 55%,var(--cor-fundo) 100%);
+    border-bottom:1px solid var(--cor-borda);
+  }
+  .hero-grade{display:grid;grid-template-columns:1.12fr .88fr;gap:48px;align-items:center;padding:72px 0}
+  .hero-acoes{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
+  .hero-nota{margin-top:20px;font-size:.875rem;color:var(--cor-texto-suave);font-weight:500}
+
+  .hero-card{
+    background:var(--cor-fundo-blush);
+    border:1px solid var(--cor-borda);
+    border-radius:20px;
+    padding:28px;
+    text-align:center;
+    box-shadow:0 18px 44px rgba(143,79,96,.10);
+  }
+  .hero-logo-box{
+    background:var(--cor-fundo-blush);
+    border-radius:14px;
+    overflow:hidden;
+    aspect-ratio:1/1;
+    max-width:340px;
+    margin:0 auto;
+    display:flex;align-items:center;justify-content:center;
+    border:1px solid var(--cor-borda);
+  }
+  .hero-logo-box img{width:100%;height:100%;object-fit:cover;display:block}
+  .hero-card-legenda{
+    margin-top:16px;
+    font-size:.8125rem;
+    letter-spacing:.12em;
+    text-transform:uppercase;
+    color:var(--cor-texto-suave);
+    font-weight:600;
+  }
+
+  /* servicos */
+  .grade-servicos{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;margin-top:42px}
+  .card{
+    background:var(--cor-fundo);border:1px solid var(--cor-borda);border-radius:16px;
+    padding:28px 24px;display:flex;flex-direction:column;gap:10px;text-align:left;
+    transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;
+  }
+  .card:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(143,79,96,.10);border-color:var(--cor-marca)}
+  @media (prefers-reduced-motion: reduce){.card:hover{transform:none;box-shadow:none}}
+  .card-icone{
+    width:44px;height:44px;border-radius:12px;
+    background:var(--cor-fundo-suave);color:var(--cor-marca-escura);
+    display:inline-flex;align-items:center;justify-content:center;margin-bottom:4px;
+  }
+  .card p{font-size:.9375rem;color:var(--cor-texto-suave);flex:1}
+  .preco{font-weight:600;color:var(--cor-marca-escura);font-size:.875rem;letter-spacing:.02em}
+
+  /* profissionais com abas */
+  .abas-lista{
+    display:flex;flex-wrap:wrap;justify-content:center;gap:10px;
+    margin-top:34px;
+  }
+  .aba-btn{
+    min-height:42px;padding:9px 20px;border-radius:999px;
+    border:1.5px solid var(--cor-borda);background:var(--cor-fundo);
+    color:var(--cor-texto-suave);font-family:inherit;font-size:.875rem;font-weight:600;
+    cursor:pointer;transition:all .2s ease;
+  }
+  .aba-btn:hover{border-color:var(--cor-marca);color:var(--cor-marca-escura)}
+  .aba-btn[aria-selected="true"]{
+    background:var(--cor-marca-escura);border-color:var(--cor-marca-escura);
+    color:#FFFFFF;box-shadow:0 6px 16px rgba(143,79,96,.22);
+  }
+  .grade-profissionais{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:36px;
+    text-align:left;
+  }
+  .prof-card{
+    background:var(--cor-fundo);border:1px solid var(--cor-borda);border-radius:18px;
+    padding:26px 24px;display:flex;flex-direction:column;gap:14px;
+    transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;
+  }
+  .prof-card:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(143,79,96,.12);border-color:var(--cor-marca)}
+  .prof-card[hidden]{display:none}
+  .prof-topo{display:flex;align-items:center;gap:14px}
+  .prof-avatar{
+    width:56px;height:56px;border-radius:50%;flex:none;
+    background:linear-gradient(135deg,var(--cor-fundo-blush) 0%,var(--cor-marca-clara) 100%);
+    border:1.5px solid var(--cor-marca);
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Cormorant Garamond',Georgia,serif;font-size:1.35rem;font-weight:700;
+    color:var(--cor-marca-escura);
+  }
+  .prof-cargo{font-size:.8125rem;font-weight:600;color:var(--cor-marca-escura);margin-top:2px}
+  .prof-bio{font-size:.9rem;color:var(--cor-texto-suave);flex:1}
+  .prof-tags{display:flex;flex-wrap:wrap;gap:6px}
+  .prof-tag{
+    font-size:.75rem;font-weight:500;padding:4px 10px;border-radius:999px;
+    background:var(--cor-fundo-suave);color:var(--cor-texto-suave);border:1px solid var(--cor-borda);
+  }
+  .prof-rodape{padding-top:4px}
+
+  /* cursos / seja nossa aluna */
+  .cursos-box{
+    display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:center;
+    background:var(--cor-fundo-blush);border:1px solid var(--cor-borda);border-radius:20px;
+    padding:44px 40px;
+  }
+  .cursos-lista{list-style:none;display:grid;gap:12px;margin-top:20px}
+  .cursos-lista li{display:flex;align-items:flex-start;gap:10px;font-size:.9375rem;color:var(--cor-texto)}
+  .cursos-lista svg{color:var(--cor-marca-escura);flex:none;margin-top:3px}
+  .cursos-destaque{
+    background:var(--cor-fundo);border:1px solid var(--cor-borda);border-radius:16px;
+    padding:28px;text-align:center;
+  }
+  .cursos-destaque h3{font-family:'Cormorant Garamond',Georgia,serif;font-size:1.65rem;margin-bottom:8px}
+  .cursos-destaque p{font-size:.9rem;color:var(--cor-texto-suave);margin-bottom:20px}
+
+  /* resultados */
+  .grade-resultados{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:40px}
+  .foto-reservada{
+    display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:8px;
+    background:linear-gradient(145deg,var(--cor-fundo-blush) 0%,var(--cor-marca-clara) 100%);
+    border:1px solid var(--cor-borda);
+    border-radius:16px;padding:24px;color:var(--cor-texto);
+    aspect-ratio:4/5;
+  }
+  .foto-reservada span{font-size:.75rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--cor-marca-escura)}
+  .foto-reservada strong{font-family:'Cormorant Garamond',Georgia,serif;font-size:1.45rem;font-weight:600}
+  .foto-reservada p{font-size:.875rem;color:var(--cor-texto-suave);max-width:220px}
+  .legenda{margin-top:12px;font-size:.9375rem;font-weight:500;color:var(--cor-texto-suave);text-align:center}
+
+  /* como agendar */
+  .passos{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:40px;counter-reset:passo}
+  .passo{
+    background:var(--cor-fundo);border:1px solid var(--cor-borda);border-radius:16px;
+    padding:28px 24px;counter-increment:passo;
+    transition:transform .2s ease,box-shadow .2s ease;
+  }
+  .passo:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(143,79,96,.08)}
+  @media (prefers-reduced-motion: reduce){.passo:hover{transform:none;box-shadow:none}}
+  .passo::before{
+    content:counter(passo);
+    display:inline-flex;align-items:center;justify-content:center;
+    width:40px;height:40px;border-radius:50%;
+    background:var(--cor-marca-escura);color:#FFFFFF;font-weight:700;margin-bottom:14px;
+  }
+  .passo p{font-size:.9375rem;color:var(--cor-texto-suave);margin-top:6px}
+  .agendar-cta{margin-top:36px;text-align:center}
+
+  /* depoimentos */
+  .grade-depoimentos{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:40px}
+  .depoimento{
+    background:var(--cor-fundo);border:1px solid var(--cor-borda);border-radius:16px;
+    padding:28px 24px;display:flex;flex-direction:column;gap:14px;text-align:left;
+    transition:transform .2s ease,box-shadow .2s ease;
+  }
+  .depoimento:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(143,79,96,.08)}
+  @media (prefers-reduced-motion: reduce){.depoimento:hover{transform:none;box-shadow:none}}
+  .depoimento p{font-size:.9375rem;color:var(--cor-texto-suave);flex:1}
+  .depoimento footer{font-weight:600;color:var(--cor-texto);font-size:.875rem}
+  .estrelas{color:var(--cor-marca-escura);letter-spacing:2px;font-size:1rem}
+
+  /* sobre e localizacao */
+  .sobre-grade{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
+  .sobre-texto{margin-top:16px;color:var(--cor-texto-suave)}
+  .sobre-texto + .sobre-texto{margin-top:12px}
+  .sobre-selo{
+    background:var(--cor-fundo-blush);border:1px solid var(--cor-borda);border-radius:18px;
+    padding:24px;text-align:center;
+  }
+  .sobre-selo img{width:180px;height:180px;object-fit:cover;border-radius:14px;margin:0 auto 12px;display:block}
+  .sobre-selo p{font-size:.875rem;color:var(--cor-texto-suave)}
+
+  .grade-local{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:36px;align-items:start}
+  .bloco-info{display:flex;gap:14px;align-items:flex-start;margin-bottom:22px}
+  .bloco-info svg{color:var(--cor-marca-escura);flex:none;margin-top:4px}
+  .bloco-info strong{display:block}
+  .bloco-info span{color:var(--cor-texto-suave);font-size:.9375rem}
+
+  /* rodape */
+  .rodape{background:var(--cor-fundo-blush);border-top:1px solid var(--cor-borda);padding:48px 0 40px}
+  .rodape-grade{display:flex;flex-wrap:wrap;gap:32px;justify-content:space-between}
+  .rodape strong{display:block;margin-bottom:6px}
+  .rodape a{display:inline-flex;align-items:center;min-height:40px;color:var(--cor-marca-escura);font-weight:600;text-decoration:none}
+  .rodape a:hover{text-decoration:underline}
+  .rodape p,.rodape span{font-size:.9375rem;color:var(--cor-texto-suave)}
+  .cnpj{margin-top:28px;border-top:1px solid var(--cor-borda);padding-top:20px}
+
+  /* botao flutuante */
+  .flutuante{
+    position:fixed;right:16px;bottom:16px;z-index:30;
+    display:flex;align-items:center;justify-content:center;
+    width:58px;height:58px;border-radius:50%;
+    background:var(--cor-marca-escura);color:#FFFFFF;
+    box-shadow:0 4px 16px rgba(30,27,28,.25);
+    transition:background-color .2s ease,transform .2s ease,box-shadow .2s ease;
+  }
+  .flutuante:hover{background:var(--cor-texto);transform:translateY(-2px);box-shadow:0 8px 20px rgba(30,27,28,.3)}
+  @media (prefers-reduced-motion: reduce){.flutuante:hover{transform:none}}
+
+  @media (max-width:960px){
+    .nav-links{display:none}
+    .grade-profissionais{grid-template-columns:repeat(2,1fr)}
+    .cursos-box,.sobre-grade{grid-template-columns:1fr}
+  }
+  @media (max-width:760px){
+    .secao{padding:56px 0}
+    .hero-grade{grid-template-columns:1fr;gap:32px;padding:48px 0}
+    .grade-profissionais,.grade-resultados,.passos,.grade-depoimentos,.grade-local{grid-template-columns:1fr}
+    .hero-acoes .btn{width:100%}
+    .cursos-box{padding:28px 22px}
+    .logo-sub{display:none}
+  }
+</style>
+</head>
+<body id="inicio">
+
+<header class="topo">
+  <div class="container topo-linha">
+    <a class="logo" href="#inicio">
+      <img class="logo-img" src="instituto.jpg" alt="Monograma Instituto MG Estética" width="44" height="44">
+      <span class="logo-texto">
+        <span class="logo-nome">Instituto MG</span>
+        <span class="logo-sub">Estética Avançada</span>
+      </span>
+    </a>
+    <nav class="nav-links" aria-label="Navegação principal">
+      <a href="#servicos">Serviços</a>
+      <a href="#profissionais">Profissionais</a>
+      <a href="#cursos">Seja nossa aluna</a>
+      <a href="#sobre">Sobre nós</a>
+      <a href="#localizacao">Localização</a>
+    </nav>
+    <a class="btn btn-primario btn-sm" href="https://wa.me/5500999999999?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20um%20hor%C3%A1rio%20no%20Instituto%20MG%20Est%C3%A9tica.">
+      <svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2Zm5.7 14.1c-.2.7-1.4 1.3-1.9 1.4-.5 0-1.1.2-3.7-.8-3.1-1.2-5.1-4.4-5.3-4.6-.2-.2-1.3-1.7-1.3-3.2s.8-2.2 1.1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .7.5l1 2.3c.1.2.1.4 0 .6l-.4.6-.6.6c-.2.2-.4.4-.2.8.2.4 1 1.6 2.1 2.6 1.5 1.3 2.7 1.7 3.1 1.9.4.2.6.1.8-.1l1-1.1c.2-.3.5-.2.8-.1l2.2 1c.3.2.5.3.6.4.1.2.1.7-.1 1.1Z"/></svg>
+      Agendar
+    </a>
+  </div>
+</header>
+
+<main>
+
+  <section class="hero">
+    <div class="container hero-grade">
+      <div>
+        <span class="eyebrow anima" style="--i:0">Instituto MG Estética</span>
+        <h1 class="anima" style="--i:1">Eleve sua beleza para outro nível com estética avançada</h1>
+        <p class="sub anima" style="--i:2">Protocolos personalizados, equipe multidisciplinar liderada pela Dra. Mayara Gonçalves e atendimento com hora marcada em um ambiente acolhedor e sofisticado.</p>
+        <div class="hero-acoes anima" style="--i:3">
+          <a class="btn btn-primario" href="https://wa.me/5500999999999?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20um%20hor%C3%A1rio%20no%20Instituto%20MG%20Est%C3%A9tica.">Agendar pelo WhatsApp</a>
+          <a class="btn btn-secundario" href="#profissionais">Conhecer profissionais</a>
+        </div>
+        <p class="hero-nota anima" style="--i:4">Atendimento clínico e cursos de capacitação profissional.</p>
+      </div>
+      <div class="anima" style="--i:5">
+        <div class="hero-card">
+          <div class="hero-logo-box">
+            <img src="instituto.jpg" alt="Logo oficial do Instituto MG Estética - Estética Avançada">
+          </div>
+          <p class="hero-card-legenda">Estética Avançada e Formação</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="servicos" class="secao">
+    <div class="container centro">
+      <span class="eyebrow anima" style="--i:0">Tratamentos</span>
+      <h2 class="anima" style="--i:1">Procedimentos com resultado natural</h2>
+      <p class="sub anima" style="--i:2">Cada protocolo é planejado após avaliação individual para valorizar seus traços e cuidar da saúde da sua pele.</p>
+      <div class="grade-servicos">
+        <article class="card anima" style="--i:0">
+          <span class="card-icone" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.7 5.3L19 10l-5.3 1.7L12 17l-1.7-5.3L5 10l5.3-1.7L12 3Z"/></svg>
+          </span>
+          <h3>Harmonização Facial</h3>
+          <p>Protocolos de preenchimento, bioestimuladores e toxina botulínica com foco em naturalidade e equilíbrio.</p>
+          <span class="preco">Avaliação personalizada</span>
+        </article>
+        <article class="card anima" style="--i:1">
+          <span class="card-icone" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3C12 3 6 10 6 14a6 6 0 0 0 12 0c0-4-6-11-6-11Z"/></svg>
+          </span>
+          <h3>Limpeza de Pele Avançada</h3>
+          <p>Renovação celular, controle de oleosidade e hidratação profunda para uma pele luminosa e saudável.</p>
+          <span class="preco">A partir de R$ 180</span>
+        </article>
+        <article class="card anima" style="--i:2">
+          <span class="card-icone" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15q8-10 16 0"/><path d="M7 15.5q5-6 10 0"/></svg>
+          </span>
+          <h3>Sobrancelhas e Cílios</h3>
+          <p>Design estratégico, micropigmentação e lash lifting pensados para a simetria do seu olhar.</p>
+          <span class="preco">A partir de R$ 90</span>
+        </article>
+        <article class="card anima" style="--i:3">
+          <span class="card-icone" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12h8M12 8v8"/></svg>
+          </span>
+          <h3>Estética Corporal</h3>
+          <p>Tratamentos para contorno corporal, drenagem linfática, flacidez e redução de medidas.</p>
+          <span class="preco">Consulte pacotes</span>
+        </article>
+        <article class="card anima" style="--i:4">
+          <span class="card-icone" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19h16"/><path d="M6 15l6-10 6 10"/></svg>
+          </span>
+          <h3>Cursos e Mentoria</h3>
+          <p>Capacitação presencial para profissionais da beleza que desejam dominar técnicas de alta procura.</p>
+          <span class="preco">Turmas abertas</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="profissionais" class="secao secao-suave">
+    <div class="container centro">
+      <span class="eyebrow anima" style="--i:0">Nossa Equipe</span>
+      <h2 class="anima" style="--i:1">Profissionais especialistas</h2>
+      <p class="sub anima" style="--i:2">Filtre por área de atuação para conhecer quem cuida de você no Instituto MG Estética e agende diretamente com a especialista.</p>
+
+      <div class="abas-lista anima" style="--i:3" role="tablist" aria-label="Filtrar profissionais por especialidade">
+        <button class="aba-btn" type="button" role="tab" aria-selected="true" data-filtro="todas">Todas</button>
+        <button class="aba-btn" type="button" role="tab" aria-selected="false" data-filtro="facial">Estética Facial</button>
+        <button class="aba-btn" type="button" role="tab" aria-selected="false" data-filtro="corporal">Estética Corporal</button>
+        <button class="aba-btn" type="button" role="tab" aria-selected="false" data-filtro="olhar">Sobrancelhas e Cílios</button>
+        <button class="aba-btn" type="button" role="tab" aria-selected="false" data-filtro="docentes">Docentes e Cursos</button>
+      </div>
+
+      <div class="grade-profissionais" id="painel-profissionais" role="tabpanel">
+        <article class="prof-card anima" style="--i:0" data-categorias="facial docentes">
+          <div class="prof-topo">
+            <div class="prof-avatar" aria-hidden="true">MG</div>
+            <div>
+              <h3>Dra. Mayara Gonçalves</h3>
+              <p class="prof-cargo">Fundadora e Esteticista Avançada</p>
+            </div>
+          </div>
+          <p class="prof-bio">Idealizadora do Instituto MG Estética, especialista em estética avançada, harmonização facial e mentoria para novas profissionais da área.</p>
+          <div class="prof-tags">
+            <span class="prof-tag">Estética Avançada</span>
+            <span class="prof-tag">Harmonização</span>
+            <span class="prof-tag">Mentoria</span>
+          </div>
+          <div class="prof-rodape">
+            <a class="btn btn-secundario btn-sm" href="https://wa.me/5500999999999?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20com%20a%20Dra.%20Mayara%20Gon%C3%A7alves.">Agendar com Dra. Mayara</a>
+          </div>
+        </article>
+
+        <article class="prof-card anima" style="--i:1" data-categorias="facial">
+          <div class="prof-topo">
+            <div class="prof-avatar" aria-hidden="true">CR</div>
+            <div>
+              <h3>Camila Ribeiro</h3>
+              <p class="prof-cargo">Especialista em Estética Facial</p>
+            </div>
+          </div>
+          <p class="prof-bio">Focada em rejuvenescimento, limpeza de pele profunda, peelings químicos e protocolos de recuperação da barreira cutânea.</p>
+          <div class="prof-tags">
+            <span class="prof-tag">Limpeza de Pele</span>
+            <span class="prof-tag">Peeling</span>
+            <span class="prof-tag">Skinbooster</span>
+          </div>
+          <div class="prof-rodape">
+            <a class="btn btn-secundario btn-sm" href="https://wa.me/5500999999999?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20com%20a%20Camila%20Ribeiro.">Agendar com Camila</a>
+          </div>
+        </article>
+
+        <article class="prof-card anima" style="--i:2" data-categorias="corporal">
+          <div class="prof-topo">
+            <div class="prof-avatar" aria-hidden="true">LA</div>
+            <div>
+              <h3>Larissa Almeida</h3>
+              <p class="prof-cargo">Especialista em Estética Corporal</p>
+            </div>
+          </div>
+          <p class="prof-bio">Atua com protocolos corporais personalizados para drenagem linfática, modelagem, tratamento de celulite e pós-operatório.</p>
+          <div class="prof-tags">
+            <span class="prof-tag">Drenagem</span>
+            <span class="prof-tag">Contorno Corporal</span>
+            <span class="prof-tag">Pós-operatório</span>
+          </div>
+          <div class="prof-rodape">
+            <a class="btn btn-secundario btn-sm" href="https://wa.me/5500999999999?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20com%20a%20Larissa%20Almeida.">Agendar com Larissa</a>
+          </div>
+        </article>
+
+        <article class="prof-card anima" style="--i:3" data-categorias="olhar docentes">
+          <div class="prof-topo">
+            <div class="prof-avatar" aria-hidden="true">BF</div>
+            <div>
+              <h3>Beatriz Ferreira</h3>
+              <p class="prof-cargo">Designer de Sobrancelhas e Lash</p>
+            </div>
+          </div>
+          <p class="prof-bio">Especialista em visagismo do olhar, brow lamination, micropigmentação fio a fio e extensão de cílios com acabamento leve.</p>
+          <div class="prof-tags">
+            <span class="prof-tag">Visagismo</span>
+            <span class="prof-tag">Micropigmentação</span>
+            <span class="prof-tag">Lash Lifting</span>
+          </div>
+          <div class="prof-rodape">
+            <a class="btn btn-secundario btn-sm" href="https://wa.me/5500999999999?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20com%20a%20Beatriz%20Ferreira.">Agendar com Beatriz</a>
+          </div>
+        </article>
+
+        <article class="prof-card anima" style="--i:4" data-categorias="corporal facial">
+          <div class="prof-topo">
+            <div class="prof-avatar" aria-hidden="true">JM</div>
+            <div>
+              <h3>Juliana Mendes</h3>
+              <p class="prof-cargo">Biomédica Esteta</p>
+            </div>
+          </div>
+          <p class="prof-bio">Responsável por procedimentos injetáveis e tecnologias avançadas para firmeza facial e corporal com segurança clínica.</p>
+          <div class="prof-tags">
+            <span class="prof-tag">Bioestimuladores</span>
+            <span class="prof-tag">Tecnologias</span>
+            <span class="prof-tag">Firmeza</span>
+          </div>
+          <div class="prof-rodape">
+            <a class="btn btn-secundario btn-sm" href="https://wa.me/5500999999999?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20com%20a%20Juliana%20Mendes.">Agendar com Juliana</a>
+          </div>
+        </article>
+
+        <article class="prof-card anima" style="--i:5" data-categorias="olhar docentes">
+          <div class="prof-topo">
+            <div class="prof-avatar" aria-hidden="true">MS</div>
+            <div>
+              <h3>Mariana Souza</h3>
+              <p class="prof-cargo">Instrutora e Especialista em Olhar</p>
+            </div>
+          </div>
+          <p class="prof-bio">Coordena práticas em modelo real nos cursos do instituto e realiza atendimentos de design personalizado e reconstrução.</p>
+          <div class="prof-tags">
+            <span class="prof-tag">Prática em Modelo</span>
+            <span class="prof-tag">Reconstrução</span>
+            <span class="prof-tag">Cursos</span>
+          </div>
+          <div class="prof-rodape">
+            <a class="btn btn-secundario btn-sm" href="https://wa.me/5500999999999?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20com%20a%20Mariana%20Souza.">Agendar com Mariana</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="cursos" class="secao">
+    <div class="container">
+      <div class="cursos-box anima" style="--i:0">
+        <div>
+          <span class="eyebrow">Academia Instituto MG</span>
+          <h2>Seja nossa aluna e domine a estética avançada</h2>
+          <p class="sub">Além dos atendimentos clínicos, formamos novas profissionais com metodologia prática, acompanhamento próximo e certificado.</p>
+          <ul class="cursos-lista">
+            <li>
+              <svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>Aulas presenciais com prática supervisionada em modelo real</span>
+            </li>
+            <li>
+              <svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>Apostila completa, lista de fornecedores e suporte pós-curso</span>
+            </li>
+            <li>
+              <svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>Turmas reduzidas para garantir atenção individual</span>
+            </li>
+          </ul>
+        </div>
+        <div class="cursos-destaque">
+          <h3>Próximas turmas</h3>
+          <p>Receba a grade de datas, valores e conteúdos programáticos diretamente no WhatsApp da nossa equipe pedagógica.</p>
+          <a class="btn btn-primario" href="https://wa.me/5500999999999?text=Ol%C3%A1!%20Quero%20saber%20mais%20sobre%20os%20cursos%20do%20Instituto%20MG%20Est%C3%A9tica.">Quero ser aluna</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="resultados" class="secao secao-suave">
+    <div class="container centro">
+      <span class="eyebrow anima" style="--i:0">Portfólio</span>
+      <h2 class="anima" style="--i:1">Resultados reais e naturais</h2>
+      <p class="sub anima" style="--i:2">Espaço reservado para fotos autorizadas de antes e depois dos protocolos realizados no instituto.</p>
+      <div class="grade-resultados">
+        <div class="anima" style="--i:0">
+          <div class="foto-reservada">
+            <span>Estética Facial</span>
+            <strong>Harmonização e Pele</strong>
+            <p>Foto demonstrativa do portfólio clínico</p>
+          </div>
+          <p class="legenda">Protocolo facial personalizado</p>
+        </div>
+        <div class="anima" style="--i:1">
+          <div class="foto-reservada">
+            <span>Design do Olhar</span>
+            <strong>Sobrancelhas e Cílios</strong>
+            <p>Foto demonstrativa do portfólio clínico</p>
+          </div>
+          <p class="legenda">Visagismo e naturalidade</p>
+        </div>
+        <div class="anima" style="--i:2">
+          <div class="foto-reservada">
+            <span>Estética Corporal</span>
+            <strong>Contorno e Firmeza</strong>
+            <p>Foto demonstrativa do portfólio clínico</p>
+          </div>
+          <p class="legenda">Protocolo corporal integrado</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="como-agendar" class="secao">
+    <div class="container centro">
+      <span class="eyebrow anima" style="--i:0">Praticidade</span>
+      <h2 class="anima" style="--i:1">Como funciona o agendamento</h2>
+      <p class="sub anima" style="--i:2">Atendimento organizado em três passos simples pelo WhatsApp.</p>
+      <ol class="passos">
+        <li class="passo anima" style="--i:0">
+          <h3>Escolha o serviço ou profissional</h3>
+          <p>Chame no WhatsApp contando qual tratamento deseja fazer ou peça uma indicação da nossa equipe.</p>
+        </li>
+        <li class="passo anima" style="--i:1">
+          <h3>Selecione o melhor horário</h3>
+          <p>Enviamos as datas e horários disponíveis com a especialista ideal para o seu objetivo.</p>
+        </li>
+        <li class="passo anima" style="--i:2">
+          <h3>Confirmação imediata</h3>
+          <p>Você chega no instituto com seu horário reservado, sem espera e com atendimento exclusivo.</p>
+        </li>
+      </ol>
+      <div class="agendar-cta anima" style="--i:3">
+        <a class="btn btn-primario" href="https://wa.me/5500999999999?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20um%20hor%C3%A1rio%20no%20Instituto%20MG%20Est%C3%A9tica.">Chamar no WhatsApp agora</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="depoimentos" class="secao secao-suave">
+    <div class="container centro">
+      <span class="eyebrow anima" style="--i:0">Experiência</span>
+      <h2 class="anima" style="--i:1">O que nossas clientes dizem</h2>
+      <div class="grade-depoimentos">
+        <blockquote class="depoimento anima" style="--i:0">
+          <span class="estrelas" aria-hidden="true">★★★★★</span>
+          <p>"Ambiente impecável, recepção acolhedora e profissionais super atenciosas. O resultado ficou exatamente natural como eu queria."</p>
+          <footer>Fernanda Costa, paciente do instituto</footer>
+        </blockquote>
+        <blockquote class="depoimento anima" style="--i:1">
+          <span class="estrelas" aria-hidden="true">★★★★★</span>
+          <p>"Fiz o curso com a equipe da Dra. Mayara e saí muito mais segura para atender. A prática supervisionada faz toda a diferença."</p>
+          <footer>Patrícia Lima, aluna formada</footer>
+        </blockquote>
+        <blockquote class="depoimento anima" style="--i:2">
+          <span class="estrelas" aria-hidden="true">★★★★★</span>
+          <p>"Pontualidade no atendimento e explicação clara de cada etapa do protocolo. Virou meu lugar de confiança para cuidar da pele."</p>
+          <footer>Amanda Rocha, paciente do instituto</footer>
+        </blockquote>
+      </div>
+    </div>
+  </section>
+
+  <section id="sobre" class="secao">
+    <div class="container">
+      <div class="sobre-grade">
+        <div class="anima" style="--i:0">
+          <span class="eyebrow">Sobre Nós</span>
+          <h2>Instituto MG Estética</h2>
+          <p class="sobre-texto">Liderado pela Dra. Mayara Gonçalves, o Instituto MG Estética une técnica atualizada, atendimento humanizado e uma equipe feminina multidisciplinar preparada para cuidar de você de forma completa.</p>
+          <p class="sobre-texto">Nosso propósito é elevar a sua autoestima e a sua beleza para outro nível, respeitando a sua identidade em cada procedimento e formando novas especialistas através dos nossos cursos presenciais.</p>
+        </div>
+        <div class="sobre-selo anima" style="--i:1">
+          <img src="instituto.jpg" alt="Identidade visual Instituto MG Estética">
+          <p><strong>Estética Avançada e Ensino</strong><br>Atendimento clínico e capacitação profissional em um só lugar.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="localizacao" class="secao secao-suave">
+    <div class="container">
+      <span class="eyebrow anima" style="--i:0">Onde Estamos</span>
+      <h2 class="anima" style="--i:1">Localização e horário</h2>
+      <div class="grade-local">
+        <div class="anima" style="--i:2">
+          <div class="bloco-info">
+            <svg aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.4-7-11a7 7 0 0 1 14 0c0 5.6-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+            <div>
+              <strong>Endereço</strong>
+              <span>Endereço completo da clínica (inserir rua, número, bairro e cidade)</span>
+            </div>
+          </div>
+          <div class="bloco-info">
+            <svg aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            <div>
+              <strong>Horário de funcionamento</strong>
+              <span>Segunda a Sexta, das 09h às 19h | Sábado, das 09h às 14h</span>
+            </div>
+          </div>
+        </div>
+        <div class="anima" style="--i:3">
+          <p style="color:var(--cor-texto-suave);font-size:.9375rem;margin-bottom:16px">Abra a localização diretamente no mapa ou solicite o ponto de referência pelo WhatsApp:</p>
+          <a class="btn btn-secundario" href="https://www.google.com/maps/search/?api=1&amp;query=Instituto%20MG%20Estetica">Ver rota no Google Maps</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="rodape">
+  <div class="container">
+    <div class="rodape-grade">
+      <div class="anima" style="--i:0">
+        <strong>Instituto MG Estética</strong>
+        <p>Estética avançada, equipe especializada e cursos.</p>
+      </div>
+      <div class="anima" style="--i:1">
+        <strong>Agendamento</strong>
+        <a href="https://wa.me/5500999999999?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20um%20hor%C3%A1rio%20no%20Instituto%20MG%20Est%C3%A9tica.">WhatsApp oficial do instituto</a>
+      </div>
+      <div class="anima" style="--i:2">
+        <strong>Redes Sociais</strong>
+        <p>Instagram e TikTok: @mg.estetica</p>
+      </div>
+    </div>
+    <p class="cnpj anima" style="--i:3"><span>Instituto MG Estética. Página demonstrativa personalizada de apresentação.</span></p>
+  </div>
+</footer>
+
+<a class="flutuante" href="https://wa.me/5500999999999?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20um%20hor%C3%A1rio%20no%20Instituto%20MG%20Est%C3%A9tica." aria-label="Agendar pelo WhatsApp">
+  <svg aria-hidden="true" focusable="false" width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2Zm5.7 14.1c-.2.7-1.4 1.3-1.9 1.4-.5 0-1.1.2-3.7-.8-3.1-1.2-5.1-4.4-5.3-4.6-.2-.2-1.3-1.7-1.3-3.2s.8-2.2 1.1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .7.5l1 2.3c.1.2.1.4 0 .6l-.4.6-.6.6c-.2.2-.4.4-.2.8.2.4 1 1.6 2.1 2.6 1.5 1.3 2.7 1.7 3.1 1.9.4.2.6.1.8-.1l1-1.1c.2-.3.5-.2.8-.1l2.2 1c.3.2.5.3.6.4.1.2.1.7-.1 1.1Z"/></svg>
+</a>
+
+<script>
+  (function(){
+    var reduz = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    requestAnimationFrame(function(){
+      requestAnimationFrame(function(){
+        document.body.classList.add('carregado');
+      });
+    });
+
+    if(reduz){
+      var todos = document.querySelectorAll('.anima');
+      for(var i=0;i<todos.length;i++){ todos[i].classList.add('visivel'); }
+    } else {
+      var alvos = document.querySelectorAll('main .secao .anima, .rodape .anima');
+      if(!('IntersectionObserver' in window)){
+        for(var j=0;j<alvos.length;j++){ alvos[j].classList.add('visivel'); }
+      } else {
+        var obs = new IntersectionObserver(function(entradas, observador){
+          entradas.forEach(function(e){
+            if(e.isIntersecting){
+              e.target.classList.add('visivel');
+              observador.unobserve(e.target);
+            }
+          });
+        }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+        for(var k=0;k<alvos.length;k++){ obs.observe(alvos[k]); }
+      }
+    }
+
+    // Abas interativas da secao de Profissionais
+    var abas = document.querySelectorAll('.aba-btn');
+    var cards = document.querySelectorAll('.prof-card');
+    function ativarAba(aba){
+      var filtro = aba.getAttribute('data-filtro');
+      for(var i=0;i<abas.length;i++){
+        var ativa = abas[i] === aba;
+        abas[i].setAttribute('aria-selected', ativa ? 'true' : 'false');
+      }
+      for(var j=0;j<cards.length;j++){
+        var cats = (cards[j].getAttribute('data-categorias') || '').split(' ');
+        var mostrar = filtro === 'todas' || cats.indexOf(filtro) !== -1;
+        if(mostrar){
+          cards[j].removeAttribute('hidden');
+          cards[j].classList.add('visivel');
+        } else {
+          cards[j].setAttribute('hidden', '');
+        }
+      }
+    }
+    for(var a=0;a<abas.length;a++){
+      abas[a].addEventListener('click', function(){ ativarAba(this); });
+      abas[a].addEventListener('keydown', function(ev){
+        var idx = Array.prototype.indexOf.call(abas, this);
+        if(ev.key === 'ArrowRight'){
+          ev.preventDefault();
+          var prox = abas[(idx + 1) % abas.length];
+          prox.focus();
+          ativarAba(prox);
+        } else if(ev.key === 'ArrowLeft'){
+          ev.preventDefault();
+          var ant = abas[(idx - 1 + abas.length) % abas.length];
+          ant.focus();
+          ativarAba(ant);
+        }
+      });
+    }
+  })();
+</script>
+
+</body>
+</html>
