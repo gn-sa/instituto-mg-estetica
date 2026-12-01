@@ -119,7 +119,7 @@
     backdrop-filter:blur(10px);
     border-bottom:1px solid var(--cor-borda);
   }
-  .topo-linha{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 0}
+  .topo-linha{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:10px}
   .logo{
     display:inline-flex;align-items:center;gap:12px;min-height:44px;
     color:var(--cor-texto);text-decoration:none;
@@ -143,7 +143,7 @@
     background:linear-gradient(160deg,var(--cor-fundo-blush) 0%,var(--cor-fundo-suave) 55%,var(--cor-fundo) 100%);
     border-bottom:1px solid var(--cor-borda);
   }
-  .hero-grade{display:grid;grid-template-columns:1.12fr .88fr;gap:48px;align-items:center;padding:72px 0}
+  .hero-grade{display:grid;grid-template-columns:1.12fr .88fr;gap:48px;align-items:center;padding-block:72px}
   .hero-acoes{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
   .hero-nota{margin-top:20px;font-size:.875rem;color:var(--cor-texto-suave);font-weight:500}
 
@@ -343,7 +343,7 @@
   }
   @media (max-width:760px){
     .secao{padding:56px 0}
-    .hero-grade{grid-template-columns:1fr;gap:32px;padding:48px 0}
+    .hero-grade{grid-template-columns:1fr;gap:32px;padding-block:48px}
     .grade-profissionais,.grade-resultados,.passos,.grade-depoimentos,.grade-local{grid-template-columns:1fr}
     .hero-acoes .btn{width:100%}
     .cursos-box{padding:28px 22px}
